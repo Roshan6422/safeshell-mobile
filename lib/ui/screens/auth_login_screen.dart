@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+
 import '../../app/routes.dart';
+import '../../security/key_manager.dart';
+import '../../services/auth_service.dart';
 import '../widgets/primary_button.dart';
 import '../widgets/text_field_m3.dart';
 
@@ -13,6 +16,10 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final _email = TextEditingController();
   final _pass = TextEditingController();
+
+  final _auth = AuthService();
+  final _km = KeyManager();
+
   bool _loading = false;
 
   @override
@@ -22,14 +29,61 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  Future<void> _login() async {
-    setState(() => _loading = true);
-    await Future.delayed(const Duration(milliseconds: 450));
-    if (!mounted) return;
-    setState(() => _loading = false);
+  void _snack(String msg) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+  }
 
-    // TODO: connect Firebase Auth here
-    Navigator.pushReplacementNamed(context, Routes.shell);
+  Future<void> _goNextAfterLogin() async {
+    final hasKey = await _km.hasKey();
+    if (!mounted) return;
+
+    if (!hasKey) {
+      Navigator.pushReplacementNamed(context, Routes.keySetup);
+    } else {
+      Navigator.pushReplacementNamed(context, Routes.shell);
+    }
+  }
+
+  Future<void> _login() async {
+    final email = _email.text.trim();
+    final pass = _pass.text;
+
+    if (email.isEmpty || pass.isEmpty) {
+      _snack('Please enter email and password.');
+      return;
+    }
+
+    try {
+      setState(() => _loading = true);
+
+      await _auth.signInEmail(email, pass);
+
+      if (!mounted) return;
+      setState(() => _loading = false);
+
+      await _goNextAfterLogin();
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _loading = false);
+      _snack('Login failed: $e');
+    }
+  }
+
+  Future<void> _googleLogin() async {
+    try {
+      setState(() => _loading = true);
+
+      await _auth.signInWithGoogle();
+
+      if (!mounted) return;
+      setState(() => _loading = false);
+
+      await _goNextAfterLogin();
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _loading = false);
+      _snack('Google sign-in failed: $e');
+    }
   }
 
   @override
@@ -43,7 +97,6 @@ class _LoginScreenState extends State<LoginScreen> {
           children: [
             _TopBrand(),
             const SizedBox(height: 22),
-
             Container(
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
@@ -61,16 +114,30 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Login', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+                  const Text(
+                    'Login',
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
+                  ),
                   const SizedBox(height: 6),
-                  Text('Access your stealth vault securely.', style: TextStyle(color: cs.onSurface.withOpacity(0.75))),
+                  Text(
+                    'Access your stealth vault securely.',
+                    style: TextStyle(color: cs.onSurface.withOpacity(0.75)),
+                  ),
                   const SizedBox(height: 18),
-
-                  TextFieldM3(controller: _email, label: 'Email', icon: Icons.mail_rounded),
+                  TextFieldM3(
+                    controller: _email,
+                    label: 'Email',
+                    icon: Icons.mail_rounded,
+                  ),
                   const SizedBox(height: 12),
-                  TextFieldM3(controller: _pass, label: 'Password', icon: Icons.lock_rounded, obscure: true),
-
+                  TextFieldM3(
+                    controller: _pass,
+                    label: 'Password',
+                    icon: Icons.lock_rounded,
+                    obscure: true,
+                  ),
                   const SizedBox(height: 16),
+
                   PrimaryButton(
                     text: _loading ? 'Signing in...' : 'Continue',
                     onPressed: _loading ? null : _login,
@@ -82,12 +149,9 @@ class _LoginScreenState extends State<LoginScreen> {
                     children: [
                       Expanded(
                         child: OutlinedButton.icon(
-                          onPressed: () {
-                            // TODO: Google sign-in
-                            Navigator.pushReplacementNamed(context, Routes.shell);
-                          },
+                          onPressed: _loading ? null : _googleLogin,
                           icon: const Icon(Icons.g_mobiledata_rounded),
-                          label: const Text('Google'),
+                          label: Text(_loading ? 'Please wait...' : 'Google'),
                         ),
                       ),
                     ],
@@ -96,14 +160,15 @@ class _LoginScreenState extends State<LoginScreen> {
                   const SizedBox(height: 8),
                   Center(
                     child: TextButton(
-                      onPressed: () => Navigator.pushNamed(context, Routes.register),
+                      onPressed: _loading
+                          ? null
+                          : () => Navigator.pushNamed(context, Routes.register),
                       child: const Text('Create an account'),
                     ),
                   ),
                 ],
               ),
             ),
-
             const SizedBox(height: 16),
             Text(
               'Tip: Enable biometrics after first login for faster access.',
@@ -134,7 +199,10 @@ class _TopBrand extends StatelessWidget {
         ),
         const SizedBox(width: 12),
         const Expanded(
-          child: Text('SafeShell', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
+          child: Text(
+            'SafeShell',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+          ),
         ),
       ],
     );
