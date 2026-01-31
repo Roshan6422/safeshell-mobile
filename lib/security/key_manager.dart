@@ -8,24 +8,27 @@ class KeyManager {
 
   Future<bool> hasKey() async => (await _storage.read(key: _kVaultKey)) != null;
 
-  Future<String> generateAndStoreKey() async {
+  Future<String> generateAndStore() async {
     final rnd = Random.secure();
-    final bytes = List<int>.generate(32, (_) => rnd.nextInt(256)); // 256-bit
+    final bytes = List<int>.generate(32, (_) => rnd.nextInt(256));
     final b64 = base64Encode(bytes);
     await _storage.write(key: _kVaultKey, value: b64);
     return b64;
   }
 
-  Future<void> storeManualKey(String keyB64) async {
-    // validate base64 decode length >= 32
+  Future<void> storeManual(String keyB64) async {
     final bytes = base64Decode(keyB64);
-    if (bytes.length < 32) throw Exception('Key too short');
+    if (bytes.length < 32) throw Exception('Key too short (need 32+ bytes)');
     await _storage.write(key: _kVaultKey, value: keyB64);
   }
 
   Future<List<int>> readKeyBytes() async {
     final b64 = await _storage.read(key: _kVaultKey);
-    if (b64 == null) throw Exception('No key');
+    if (b64 == null) throw Exception('No key set');
     return base64Decode(b64);
   }
+
+  // Compatibility so your existing KeySetupScreen compiles
+  Future<String> generateAndStoreKey() => generateAndStore();
+  Future<void> storeManualKey(String b64) => storeManual(b64);
 }

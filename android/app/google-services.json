@@ -1,0 +1,67 @@
+{
+  "project_info": {
+    "project_number": "78055213617",
+    "project_id": "safeshell-d3e0f",
+    "storage_bucket": "safeshell-d3e0f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:78055213617:android:9e40f982a1e59480226310",
+        "android_client_info": {
+          "package_name": "com.company.SafeShell"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDdNVWjxMZhHKAwAH_h7eaOzy8dOgEnCyo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:78055213617:android:4c6ce53cf4944cd1226310",
+        "android_client_info": {
+          "package_name": "com.example.safe_shell"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDdNVWjxMZhHKAwAH_h7eaOzy8dOgEnCyo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:78055213617:android:76efdc3a79e1debf226310",
+        "android_client_info": {
+          "package_name": "com.example.safeshell"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDdNVWjxMZhHKAwAH_h7eaOzy8dOgEnCyo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
