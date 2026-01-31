@@ -61,7 +61,7 @@ All screens use a **unified ultra design system** with consistent motion and vis
 
 ## 📦 Dependencies
 
-```yaml
+
 dependencies:
   flutter:
     sdk: flutter
