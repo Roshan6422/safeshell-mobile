@@ -1,3 +1,4 @@
+import 'dart:ui';
 import 'package:flutter/material.dart';
 
 import '../../app/routes.dart';
@@ -13,7 +14,8 @@ class LoginScreen extends StatefulWidget {
   State<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen> {
+class _LoginScreenState extends State<LoginScreen>
+    with SingleTickerProviderStateMixin {
   final _email = TextEditingController();
   final _pass = TextEditingController();
 
@@ -22,15 +24,42 @@ class _LoginScreenState extends State<LoginScreen> {
 
   bool _loading = false;
 
+  // ultra entrance anim
+  late final AnimationController _c;
+  late final Animation<double> _fade;
+  late final Animation<double> _slideUp;
+
+  @override
+  void initState() {
+    super.initState();
+    _c = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 650),
+    );
+
+    _fade = CurvedAnimation(parent: _c, curve: Curves.easeOutCubic);
+    _slideUp = Tween<double>(begin: 22, end: 0).animate(
+      CurvedAnimation(parent: _c, curve: Curves.easeOutCubic),
+    );
+
+    _c.forward();
+  }
+
   @override
   void dispose() {
+    _c.dispose();
     _email.dispose();
     _pass.dispose();
     super.dispose();
   }
 
   void _snack(String msg) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(msg),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
   }
 
   Future<void> _goNextAfterLogin() async {
@@ -91,98 +120,161 @@ class _LoginScreenState extends State<LoginScreen> {
     final cs = Theme.of(context).colorScheme;
 
     return Scaffold(
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 26, 20, 20),
-          children: [
-            _TopBrand(),
-            const SizedBox(height: 22),
-            Container(
-              padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(24),
-                gradient: LinearGradient(
-                  colors: [
-                    cs.primary.withOpacity(0.18),
-                    Colors.transparent,
-                  ],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                border: Border.all(color: cs.onSurface.withOpacity(0.08)),
+      body: Stack(
+        children: [
+          // Ultra gradient background
+          Container(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  cs.surface,
+                  cs.primary.withOpacity(0.08),
+                  cs.tertiary.withOpacity(0.08),
+                  cs.surface,
+                ],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'Login',
-                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    'Access your stealth vault securely.',
-                    style: TextStyle(color: cs.onSurface.withOpacity(0.75)),
-                  ),
-                  const SizedBox(height: 18),
-                  TextFieldM3(
-                    controller: _email,
-                    label: 'Email',
-                    icon: Icons.mail_rounded,
-                  ),
-                  const SizedBox(height: 12),
-                  TextFieldM3(
-                    controller: _pass,
-                    label: 'Password',
-                    icon: Icons.lock_rounded,
-                    obscure: true,
-                  ),
-                  const SizedBox(height: 16),
+            ),
+          ),
 
-                  PrimaryButton(
-                    text: _loading ? 'Signing in...' : 'Continue',
-                    onPressed: _loading ? null : _login,
-                    icon: Icons.arrow_forward_rounded,
-                  ),
+          // Glow blobs
+          Positioned(
+            top: -70,
+            left: -45,
+            child: _GlowBlob(color: cs.primary.withOpacity(0.20), size: 220),
+          ),
+          Positioned(
+            bottom: -90,
+            right: -50,
+            child: _GlowBlob(color: cs.tertiary.withOpacity(0.18), size: 260),
+          ),
+          Positioned(
+            top: 170,
+            right: -25,
+            child: _GlowBlob(color: cs.secondary.withOpacity(0.10), size: 160),
+          ),
 
-                  const SizedBox(height: 10),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: OutlinedButton.icon(
-                          onPressed: _loading ? null : _googleLogin,
-                          icon: const Icon(Icons.g_mobiledata_rounded),
-                          label: Text(_loading ? 'Please wait...' : 'Google'),
+          SafeArea(
+            child: AnimatedBuilder(
+              animation: _c,
+              builder: (_, __) {
+                return Opacity(
+                  opacity: _fade.value,
+                  child: Transform.translate(
+                    offset: Offset(0, _slideUp.value),
+                    child: ListView(
+                      padding: const EdgeInsets.fromLTRB(20, 26, 20, 20),
+                      children: [
+                        const _TopBrand(),
+                        const SizedBox(height: 22),
+
+                        // Glass card (same content inside)
+                        _GlassCard(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                'Login',
+                                style: TextStyle(
+                                  fontSize: 22,
+                                  fontWeight: FontWeight.w800,
+                                  letterSpacing: -0.2,
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                'Access your stealth vault securely.',
+                                style: TextStyle(
+                                  color: cs.onSurface.withOpacity(0.75),
+                                ),
+                              ),
+                              const SizedBox(height: 18),
+
+                              TextFieldM3(
+                                controller: _email,
+                                label: 'Email',
+                                icon: Icons.mail_rounded,
+                              ),
+                              const SizedBox(height: 12),
+                              TextFieldM3(
+                                controller: _pass,
+                                label: 'Password',
+                                icon: Icons.lock_rounded,
+                                obscure: true,
+                              ),
+                              const SizedBox(height: 16),
+
+                              // Your PrimaryButton unchanged
+                              PrimaryButton(
+                                text: _loading ? 'Signing in...' : 'Continue',
+                                onPressed: _loading ? null : _login,
+                                icon: Icons.arrow_forward_rounded,
+                              ),
+
+                              const SizedBox(height: 10),
+
+                              // Ultra styled Google button wrapper (still OutlinedButton)
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: _UltraOutlinedWrapper(
+                                      child: OutlinedButton.icon(
+                                        onPressed:
+                                            _loading ? null : _googleLogin,
+                                        icon: const Icon(
+                                          Icons.g_mobiledata_rounded,
+                                        ),
+                                        label: Text(
+                                          _loading ? 'Please wait...' : 'Google',
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+
+                              const SizedBox(height: 8),
+
+                              Center(
+                                child: TextButton(
+                                  onPressed: _loading
+                                      ? null
+                                      : () => Navigator.pushNamed(
+                                            context,
+                                            Routes.register,
+                                          ),
+                                  child: const Text('Create an account'),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
 
-                  const SizedBox(height: 8),
-                  Center(
-                    child: TextButton(
-                      onPressed: _loading
-                          ? null
-                          : () => Navigator.pushNamed(context, Routes.register),
-                      child: const Text('Create an account'),
+                        const SizedBox(height: 16),
+
+                        Text(
+                          'Tip: Enable biometrics after first login for faster access.',
+                          textAlign: TextAlign.center,
+                          style:
+                              TextStyle(color: cs.onSurface.withOpacity(0.6)),
+                        ),
+                      ],
                     ),
                   ),
-                ],
-              ),
+                );
+              },
             ),
-            const SizedBox(height: 16),
-            Text(
-              'Tip: Enable biometrics after first login for faster access.',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: cs.onSurface.withOpacity(0.6)),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 }
 
 class _TopBrand extends StatelessWidget {
+  const _TopBrand();
+
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
@@ -194,17 +286,110 @@ class _TopBrand extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
             gradient: LinearGradient(colors: [cs.primary, cs.tertiary]),
+            boxShadow: [
+              BoxShadow(
+                blurRadius: 24,
+                spreadRadius: 1,
+                color: cs.primary.withOpacity(0.18),
+              ),
+            ],
           ),
-          child: const Icon(Icons.shield_rounded),
+          child: Icon(Icons.shield_rounded, color: cs.onPrimary),
         ),
         const SizedBox(width: 12),
         const Expanded(
           child: Text(
             'SafeShell',
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w900,
+              letterSpacing: -0.2,
+            ),
           ),
         ),
       ],
+    );
+  }
+}
+
+class _GlassCard extends StatelessWidget {
+  final Widget child;
+  const _GlassCard({required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(28),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+        child: Container(
+          padding: const EdgeInsets.all(18),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(28),
+            color: cs.surface.withOpacity(0.72),
+            border: Border.all(color: cs.onSurface.withOpacity(0.08)),
+            boxShadow: [
+              BoxShadow(
+                blurRadius: 30,
+                spreadRadius: 2,
+                color: Colors.black.withOpacity(0.10),
+              ),
+            ],
+          ),
+          child: child,
+        ),
+      ),
+    );
+  }
+}
+
+class _GlowBlob extends StatelessWidget {
+  final Color color;
+  final double size;
+  const _GlowBlob({required this.color, required this.size});
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: RadialGradient(
+            colors: [color, Colors.transparent],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _UltraOutlinedWrapper extends StatelessWidget {
+  final Widget child;
+  const _UltraOutlinedWrapper({required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+
+    return Theme(
+      data: Theme.of(context).copyWith(
+        outlinedButtonTheme: OutlinedButtonThemeData(
+          style: OutlinedButton.styleFrom(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(18),
+            ),
+            side: BorderSide(color: cs.onSurface.withOpacity(0.14)),
+            backgroundColor: cs.surface.withOpacity(0.55),
+            foregroundColor: cs.onSurface,
+          ),
+        ),
+      ),
+      child: child,
     );
   }
 }
