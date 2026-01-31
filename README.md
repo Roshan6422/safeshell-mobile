@@ -61,7 +61,7 @@ All screens use a **unified ultra design system** with consistent motion and vis
 
 ## 📦 Dependencies
 
-
+```yaml
 dependencies:
   flutter:
     sdk: flutter
@@ -69,21 +69,32 @@ dependencies:
   animations: ^2.0.11
   lottie: ^3.1.2
 Versions are kept stable and production-safe.
+```
 
 🚀 Getting Started
 1️⃣ Clone the repository
+```
 git clone https://github.com/your-username/safeshell.git
+
 cd safeshell
+```
 2️⃣ Install dependencies
+```
 flutter pub get
+```
 3️⃣ Run the app
+```
 flutter run
+```
 🔄 Updating Dependencies
+```
 flutter pub outdated
 flutter pub upgrade
 flutter clean
 flutter run
+```
 🛠️ Project Structure (Simplified)
+```
 lib/
 ├── app/
 │   └── routes.dart
@@ -105,7 +116,9 @@ lib/
 │   └── stat_chip.dart
 └── security/
     └── key_manager.dart
+```
 🔐 Security Notes
+
 Private keys are never shared
 
 Manual keys are stored locally only
