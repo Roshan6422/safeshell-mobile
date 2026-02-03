@@ -53,15 +53,15 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
       ),
       body: Stack(
         children: [
-          // Ultra background
+          // ✅ Ultra background (blue-dominant + soft depth)
           Container(
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
+                  cs.primary.withOpacity(0.14),
                   cs.surface,
+                  cs.secondary.withOpacity(0.06),
                   cs.primary.withOpacity(0.08),
-                  cs.tertiary.withOpacity(0.08),
-                  cs.surface,
                 ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -69,21 +69,21 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
             ),
           ),
 
-          // Glow blobs
+          // ✅ Glow blobs (calmer + consistent hue)
           Positioned(
             top: -70,
             left: -45,
-            child: _GlowBlob(color: cs.primary.withOpacity(0.20), size: 220),
+            child: _GlowBlob(color: cs.primary.withOpacity(0.16), size: 220),
           ),
           Positioned(
             bottom: -90,
             right: -50,
-            child: _GlowBlob(color: cs.tertiary.withOpacity(0.18), size: 260),
+            child: _GlowBlob(color: cs.primary.withOpacity(0.10), size: 260),
           ),
           Positioned(
             top: 210,
             right: -20,
-            child: _GlowBlob(color: cs.secondary.withOpacity(0.10), size: 160),
+            child: _GlowBlob(color: cs.secondary.withOpacity(0.06), size: 160),
           ),
 
           SafeArea(
@@ -109,17 +109,21 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
                                     height: 44,
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(16),
+
+                                      // ✅ Blue-consistent icon gradient
                                       gradient: LinearGradient(
                                         colors: [
-                                          cs.primary.withOpacity(0.85),
-                                          cs.tertiary.withOpacity(0.85),
+                                          cs.primary.withOpacity(0.92),
+                                          cs.primary.withOpacity(0.62),
                                         ],
                                       ),
+
+                                      // ✅ Softer blue glow
                                       boxShadow: [
                                         BoxShadow(
                                           blurRadius: 22,
                                           spreadRadius: 1,
-                                          color: cs.primary.withOpacity(0.16),
+                                          color: cs.primary.withOpacity(0.14),
                                         ),
                                       ],
                                     ),
@@ -166,8 +170,10 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
 
                         _feature('Unlimited files', Icons.all_inbox_rounded),
                         _feature('USB protection (permanent)', Icons.usb_rounded),
-                        _feature('Ghost mode + Calculator stealth',
-                            Icons.visibility_off_rounded),
+                        _feature(
+                          'Ghost mode + Calculator stealth',
+                          Icons.visibility_off_rounded,
+                        ),
                         _feature('Fragment storage', Icons.call_split_rounded),
                         _feature('Emergency lock', Icons.warning_rounded),
                         _feature('Remove ads', Icons.block_rounded),
@@ -259,8 +265,13 @@ class _GlassCard extends StatelessWidget {
           padding: padding,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(26),
-            color: cs.surface.withOpacity(0.72),
-            border: Border.all(color: cs.onSurface.withOpacity(0.08)),
+
+            // ✅ slightly more front-surface feel
+            color: cs.surface.withOpacity(0.78),
+
+            // ✅ slightly clearer border
+            border: Border.all(color: cs.onSurface.withOpacity(0.10)),
+
             boxShadow: [
               BoxShadow(
                 blurRadius: 30,

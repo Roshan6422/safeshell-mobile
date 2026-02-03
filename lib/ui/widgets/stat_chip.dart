@@ -18,8 +18,8 @@ class StatChip extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(999),
-        color: cs.surface.withOpacity(0.75),
-        border: Border.all(color: cs.onSurface.withOpacity(0.08)),
+        color: cs.surface.withOpacity(0.72),
+        border: Border.all(color: cs.onSurface.withOpacity(0.10)),
         boxShadow: [
           BoxShadow(
             blurRadius: 18,
@@ -31,7 +31,6 @@ class StatChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // Icon bubble
           Container(
             width: 22,
             height: 22,
@@ -39,33 +38,28 @@ class StatChip extends StatelessWidget {
               borderRadius: BorderRadius.circular(999),
               gradient: LinearGradient(
                 colors: [
-                  cs.primary.withOpacity(0.9),
-                  cs.tertiary.withOpacity(0.9),
+                  cs.primary.withOpacity(0.92),
+                  cs.primary.withOpacity(0.62),
                 ],
               ),
               boxShadow: [
                 BoxShadow(
                   blurRadius: 12,
                   spreadRadius: 1,
-                  color: cs.primary.withOpacity(0.18),
+                  color: cs.primary.withOpacity(0.14),
                 ),
               ],
             ),
-            child: Icon(
-              icon,
-              size: 14,
-              color: cs.onPrimary,
-            ),
+            child: Icon(icon, size: 14, color: cs.onPrimary),
           ),
-
           const SizedBox(width: 8),
-
           Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontWeight: FontWeight.w800,
               fontSize: 13,
               letterSpacing: -0.2,
+              color: cs.onSurface,
             ),
           ),
         ],

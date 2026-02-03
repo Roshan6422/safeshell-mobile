@@ -24,8 +24,6 @@ class _ShellScreenState extends State<ShellScreen> {
   ];
 
   void _showAddSheet() {
-    final cs = Theme.of(context).colorScheme;
-
     showModalBottomSheet(
       context: context,
       showDragHandle: true,
@@ -121,13 +119,14 @@ class _UltraFab extends StatelessWidget {
           BoxShadow(
             blurRadius: 26,
             spreadRadius: 2,
-            color: cs.primary.withOpacity(0.20),
+            // ✅ calmer blue glow
+            color: cs.primary.withOpacity(0.14),
           ),
         ],
       ),
       child: FloatingActionButton.extended(
         onPressed: onPressed,
-        icon: const Icon(Icons.add_rounded),
+        icon: Icon(icon),
         label: Text(label, style: const TextStyle(fontWeight: FontWeight.w800)),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       ),
@@ -153,8 +152,12 @@ class _GlassBottomNav extends StatelessWidget {
             filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
             child: Container(
               decoration: BoxDecoration(
-                color: cs.surface.withOpacity(0.72),
-                border: Border.all(color: cs.onSurface.withOpacity(0.08)),
+                // ✅ slightly more front-surface feel
+                color: cs.surface.withOpacity(0.78),
+
+                // ✅ slightly clearer border
+                border: Border.all(color: cs.onSurface.withOpacity(0.10)),
+
                 boxShadow: [
                   BoxShadow(
                     blurRadius: 30,
@@ -187,8 +190,12 @@ class _GlassSheet extends StatelessWidget {
         filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
         child: Container(
           decoration: BoxDecoration(
-            color: cs.surface.withOpacity(0.78),
-            border: Border.all(color: cs.onSurface.withOpacity(0.08)),
+            // ✅ consistent glass surface
+            color: cs.surface.withOpacity(0.80),
+
+            // ✅ clearer border
+            border: Border.all(color: cs.onSurface.withOpacity(0.10)),
+
             borderRadius: const BorderRadius.vertical(top: Radius.circular(26)),
             boxShadow: [
               BoxShadow(
@@ -218,27 +225,37 @@ class _AddTile extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
       child: ListTile(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-        tileColor: cs.surface.withOpacity(0.55),
+        tileColor: cs.surface.withOpacity(0.56),
         leading: Container(
           width: 42,
           height: 42,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(14),
+
+            // ✅ blue-consistent gradient (no tertiary dependence)
             gradient: LinearGradient(
-              colors: [cs.primary.withOpacity(0.85), cs.tertiary.withOpacity(0.85)],
+              colors: [
+                cs.primary.withOpacity(0.90),
+                cs.primary.withOpacity(0.60),
+              ],
             ),
+
+            // ✅ softer glow
             boxShadow: [
               BoxShadow(
                 blurRadius: 18,
                 spreadRadius: 1,
-                color: cs.primary.withOpacity(0.14),
+                color: cs.primary.withOpacity(0.12),
               ),
             ],
           ),
           child: Icon(icon, color: cs.onPrimary),
         ),
         title: Text(title, style: const TextStyle(fontWeight: FontWeight.w800)),
-        trailing: Icon(Icons.chevron_right_rounded, color: cs.onSurface.withOpacity(0.6)),
+        trailing: Icon(
+          Icons.chevron_right_rounded,
+          color: cs.onSurface.withOpacity(0.6),
+        ),
         onTap: () {
           Navigator.pop(context);
           // TODO: implement pick + encrypt + store

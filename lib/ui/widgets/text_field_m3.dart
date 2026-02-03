@@ -54,18 +54,18 @@ class _TextFieldM3State extends State<TextFieldM3> {
       curve: Curves.easeOutCubic,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(18),
-        color: cs.surface.withOpacity(0.75),
+        color: cs.surface.withOpacity(0.72),
         border: Border.all(
           color: _focused
               ? cs.primary.withOpacity(0.55)
-              : cs.onSurface.withOpacity(0.10),
+              : cs.onSurface.withOpacity(0.12),
         ),
         boxShadow: _focused
             ? [
                 BoxShadow(
                   blurRadius: 22,
                   spreadRadius: 1,
-                  color: cs.primary.withOpacity(0.18),
+                  color: cs.primary.withOpacity(0.16),
                 ),
               ]
             : [
@@ -80,29 +80,36 @@ class _TextFieldM3State extends State<TextFieldM3> {
         controller: widget.controller,
         focusNode: _focusNode,
         obscureText: _obscureNow,
-        style: const TextStyle(
+
+        // ✅ IMPORTANT: typed text color fix (no black text)
+        style: TextStyle(
+          color: cs.onSurface,
           fontWeight: FontWeight.w700,
           letterSpacing: -0.1,
         ),
+        cursorColor: cs.primary,
+
         decoration: InputDecoration(
           labelText: widget.label,
           labelStyle: TextStyle(
             fontWeight: FontWeight.w600,
-            color: _focused
-                ? cs.primary
-                : cs.onSurface.withOpacity(0.7),
+            color: _focused ? cs.primary : cs.onSurface.withOpacity(0.72),
           ),
           floatingLabelStyle: TextStyle(
             color: cs.primary,
             fontWeight: FontWeight.w800,
           ),
-          prefixIcon: Icon(widget.icon),
+          prefixIcon: Icon(
+            widget.icon,
+            color: _focused ? cs.primary : cs.onSurface.withOpacity(0.78),
+          ),
           suffixIcon: widget.obscure
               ? IconButton(
                   icon: Icon(
                     _obscureNow
                         ? Icons.visibility_off_rounded
                         : Icons.visibility_rounded,
+                    color: cs.onSurface.withOpacity(0.78),
                   ),
                   onPressed: () {
                     setState(() => _obscureNow = !_obscureNow);

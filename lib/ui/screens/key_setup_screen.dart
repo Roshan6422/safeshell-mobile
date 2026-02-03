@@ -86,15 +86,15 @@ class _KeySetupScreenState extends State<KeySetupScreen>
       ),
       body: Stack(
         children: [
-          // Ultra background
+          // ✅ Ultra background (blue-dominant + soft depth)
           Container(
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
+                  cs.primary.withOpacity(0.14),
                   cs.surface,
+                  cs.secondary.withOpacity(0.06),
                   cs.primary.withOpacity(0.08),
-                  cs.tertiary.withOpacity(0.08),
-                  cs.surface,
                 ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -102,21 +102,21 @@ class _KeySetupScreenState extends State<KeySetupScreen>
             ),
           ),
 
-          // Glow blobs
+          // ✅ Glow blobs (calmer + consistent hue)
           Positioned(
             top: -70,
             left: -45,
-            child: _GlowBlob(color: cs.primary.withOpacity(0.20), size: 220),
+            child: _GlowBlob(color: cs.primary.withOpacity(0.16), size: 220),
           ),
           Positioned(
             bottom: -90,
             right: -50,
-            child: _GlowBlob(color: cs.tertiary.withOpacity(0.18), size: 260),
+            child: _GlowBlob(color: cs.primary.withOpacity(0.10), size: 260),
           ),
           Positioned(
             top: 210,
             right: -20,
-            child: _GlowBlob(color: cs.secondary.withOpacity(0.10), size: 160),
+            child: _GlowBlob(color: cs.secondary.withOpacity(0.06), size: 160),
           ),
 
           SafeArea(
@@ -149,7 +149,7 @@ class _KeySetupScreenState extends State<KeySetupScreen>
                         ),
                         const SizedBox(height: 16),
 
-                        // Glass content card
+                        // ✅ Glass content card
                         _GlassCard(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -266,8 +266,13 @@ class _GlassCard extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(28),
-            color: cs.surface.withOpacity(0.72),
-            border: Border.all(color: cs.onSurface.withOpacity(0.08)),
+
+            // ✅ Slightly more front-surface feel
+            color: cs.surface.withOpacity(0.78),
+
+            // ✅ Slightly clearer border
+            border: Border.all(color: cs.onSurface.withOpacity(0.10)),
+
             boxShadow: [
               BoxShadow(
                 blurRadius: 30,
@@ -294,8 +299,11 @@ class _GlassInput extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(18),
-        color: cs.surface.withOpacity(0.60),
-        border: Border.all(color: cs.onSurface.withOpacity(0.10)),
+
+        // ✅ Slightly cleaner input surface (blue theme friendly)
+        color: cs.surface.withOpacity(0.66),
+
+        border: Border.all(color: cs.onSurface.withOpacity(0.12)),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       child: child,
