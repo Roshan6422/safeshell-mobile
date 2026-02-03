@@ -57,15 +57,15 @@ class _SplashScreenState extends State<SplashScreen>
     return Scaffold(
       body: Stack(
         children: [
-          // Ultra background
+          // ✅ Ultra background (blue-dominant + soft depth)
           Container(
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
+                  cs.primary.withOpacity(0.14),
                   cs.surface,
-                  cs.primary.withOpacity(0.10),
-                  cs.tertiary.withOpacity(0.10),
-                  cs.surface,
+                  cs.secondary.withOpacity(0.06),
+                  cs.primary.withOpacity(0.08),
                 ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -73,21 +73,21 @@ class _SplashScreenState extends State<SplashScreen>
             ),
           ),
 
-          // Glow blobs
+          // ✅ Glow blobs (calmer + consistent hue)
           Positioned(
             top: -90,
             left: -70,
-            child: _GlowBlob(color: cs.primary.withOpacity(0.22), size: 260),
+            child: _GlowBlob(color: cs.primary.withOpacity(0.18), size: 260),
           ),
           Positioned(
             bottom: -110,
             right: -70,
-            child: _GlowBlob(color: cs.tertiary.withOpacity(0.18), size: 300),
+            child: _GlowBlob(color: cs.primary.withOpacity(0.12), size: 300),
           ),
           Positioned(
             top: 220,
             right: -40,
-            child: _GlowBlob(color: cs.secondary.withOpacity(0.10), size: 180),
+            child: _GlowBlob(color: cs.secondary.withOpacity(0.06), size: 180),
           ),
 
           Center(
@@ -108,16 +108,23 @@ class _SplashScreenState extends State<SplashScreen>
                             height: 78,
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(24),
+
+                              // ✅ Blue-consistent logo gradient
                               gradient: LinearGradient(
-                                colors: [cs.primary, cs.tertiary],
+                                colors: [
+                                  cs.primary.withOpacity(0.92),
+                                  cs.primary.withOpacity(0.62),
+                                ],
                                 begin: Alignment.topLeft,
                                 end: Alignment.bottomRight,
                               ),
+
+                              // ✅ Softer blue glow
                               boxShadow: [
                                 BoxShadow(
                                   blurRadius: 32,
                                   spreadRadius: 2,
-                                  color: cs.primary.withOpacity(0.20),
+                                  color: cs.primary.withOpacity(0.14),
                                 ),
                               ],
                             ),
@@ -167,7 +174,7 @@ class _SplashScreenState extends State<SplashScreen>
                       // Tiny loading indicator (premium feel)
                       Opacity(
                         opacity: _fade.value * 0.9,
-                        child: SizedBox(
+                        child: const SizedBox(
                           width: 26,
                           height: 26,
                           child: CircularProgressIndicator(strokeWidth: 2),

@@ -67,15 +67,15 @@ class _DashboardScreenState extends State<DashboardScreen>
       ),
       body: Stack(
         children: [
-          // Ultra background
+          // ✅ Ultra background (blue-dominant + soft depth)
           Container(
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
+                  cs.primary.withOpacity(0.14),
                   cs.surface,
+                  cs.secondary.withOpacity(0.06),
                   cs.primary.withOpacity(0.08),
-                  cs.tertiary.withOpacity(0.08),
-                  cs.surface,
                 ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -83,21 +83,21 @@ class _DashboardScreenState extends State<DashboardScreen>
             ),
           ),
 
-          // Glow blobs
+          // ✅ Glow blobs (calmer + consistent hue)
           Positioned(
             top: -70,
             left: -45,
-            child: _GlowBlob(color: cs.primary.withOpacity(0.20), size: 220),
+            child: _GlowBlob(color: cs.primary.withOpacity(0.16), size: 220),
           ),
           Positioned(
             bottom: -90,
             right: -50,
-            child: _GlowBlob(color: cs.tertiary.withOpacity(0.18), size: 260),
+            child: _GlowBlob(color: cs.primary.withOpacity(0.10), size: 260),
           ),
           Positioned(
             top: 210,
             right: -20,
-            child: _GlowBlob(color: cs.secondary.withOpacity(0.10), size: 160),
+            child: _GlowBlob(color: cs.secondary.withOpacity(0.06), size: 160),
           ),
 
           SafeArea(
@@ -173,7 +173,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                         ),
                         const SizedBox(height: 10),
 
-                        // Grid (with subtle staged fade by wrapping the whole grid)
+                        // Grid
                         AnimatedOpacity(
                           opacity: _fade.value,
                           duration: const Duration(milliseconds: 200),
@@ -196,15 +196,14 @@ class _DashboardScreenState extends State<DashboardScreen>
                                 title: 'Device Manager',
                                 subtitle: 'Sessions & lock',
                                 icon: Icons.devices_rounded,
-                                onTap: () => _snack(
-                                    context, 'Open Device Manager (TODO)'),
+                                onTap: () =>
+                                    _snack(context, 'Open Device Manager (TODO)'),
                               ),
                               SectionCard(
                                 title: 'Backup',
                                 subtitle: 'Encrypted export',
                                 icon: Icons.cloud_upload_rounded,
-                                onTap: () =>
-                                    _snack(context, 'Open Backup (TODO)'),
+                                onTap: () => _snack(context, 'Open Backup (TODO)'),
                               ),
                               SectionCard(
                                 title: 'Support',
@@ -247,7 +246,7 @@ class _DashboardScreenState extends State<DashboardScreen>
             ),
           ),
 
-          // Optional: subtle top blur overlay (gives premium depth under appbar)
+          // Subtle top blur overlay (premium depth under appbar)
           Positioned(
             top: 0,
             left: 0,
@@ -299,8 +298,13 @@ class _GlassCard extends StatelessWidget {
           padding: padding,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(26),
-            color: cs.surface.withOpacity(0.72),
-            border: Border.all(color: cs.onSurface.withOpacity(0.08)),
+
+            // ✅ Slightly more front-surface feel
+            color: cs.surface.withOpacity(0.78),
+
+            // ✅ Slightly clearer border
+            border: Border.all(color: cs.onSurface.withOpacity(0.10)),
+
             boxShadow: [
               BoxShadow(
                 blurRadius: 30,

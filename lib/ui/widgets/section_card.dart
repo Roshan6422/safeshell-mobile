@@ -42,8 +42,8 @@ class _SectionCardState extends State<SectionCard> {
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(22),
-            color: cs.surface.withOpacity(0.92),
-            border: Border.all(color: cs.onSurface.withOpacity(0.08)),
+            color: cs.surface.withOpacity(0.78),
+            border: Border.all(color: cs.onSurface.withOpacity(0.10)),
             boxShadow: [
               BoxShadow(
                 blurRadius: 26,
@@ -55,7 +55,7 @@ class _SectionCardState extends State<SectionCard> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Icon container
+              // Icon container (blue only)
               Container(
                 width: 44,
                 height: 44,
@@ -63,8 +63,8 @@ class _SectionCardState extends State<SectionCard> {
                   borderRadius: BorderRadius.circular(14),
                   gradient: LinearGradient(
                     colors: [
-                      cs.primary.withOpacity(0.9),
-                      cs.tertiary.withOpacity(0.9),
+                      cs.primary.withOpacity(0.92),
+                      cs.primary.withOpacity(0.62),
                     ],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
@@ -73,15 +73,13 @@ class _SectionCardState extends State<SectionCard> {
                     BoxShadow(
                       blurRadius: 18,
                       spreadRadius: 1,
-                      color: cs.primary.withOpacity(0.18),
+                      color: cs.primary.withOpacity(0.14),
                     ),
                   ],
                 ),
                 child: Icon(widget.icon, size: 22, color: cs.onPrimary),
               ),
-
               const Spacer(),
-
               Text(
                 widget.title,
                 style: const TextStyle(
@@ -94,7 +92,7 @@ class _SectionCardState extends State<SectionCard> {
               Text(
                 widget.subtitle,
                 style: TextStyle(
-                  color: cs.onSurface.withOpacity(0.7),
+                  color: cs.onSurface.withOpacity(0.70),
                   fontWeight: FontWeight.w600,
                 ),
               ),

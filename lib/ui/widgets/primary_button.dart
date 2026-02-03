@@ -38,7 +38,7 @@ class _PrimaryButtonState extends State<PrimaryButton> {
                   BoxShadow(
                     blurRadius: 26,
                     spreadRadius: 1,
-                    color: cs.primary.withOpacity(0.25),
+                    color: cs.primary.withOpacity(0.22),
                   ),
                 ],
         ),
@@ -64,7 +64,7 @@ class _PrimaryButtonState extends State<PrimaryButton> {
             child: Stack(
               alignment: Alignment.center,
               children: [
-                // Gradient overlay (premium feel)
+                // Shine overlay (blue-glass feel)
                 Positioned.fill(
                   child: IgnorePointer(
                     child: DecoratedBox(
@@ -72,7 +72,8 @@ class _PrimaryButtonState extends State<PrimaryButton> {
                         borderRadius: BorderRadius.circular(18),
                         gradient: LinearGradient(
                           colors: [
-                            Colors.white.withOpacity(0.12),
+                            Colors.white.withOpacity(0.18),
+                            Colors.white.withOpacity(0.06),
                             Colors.transparent,
                           ],
                           begin: Alignment.topLeft,
@@ -82,7 +83,6 @@ class _PrimaryButtonState extends State<PrimaryButton> {
                     ),
                   ),
                 ),
-
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [

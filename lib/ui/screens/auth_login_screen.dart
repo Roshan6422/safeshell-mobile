@@ -122,15 +122,15 @@ class _LoginScreenState extends State<LoginScreen>
     return Scaffold(
       body: Stack(
         children: [
-          // Ultra gradient background
+          // ✅ Ultra gradient background (blue-dominant + soft depth)
           Container(
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
+                  cs.primary.withOpacity(0.14), // light blue dominance
                   cs.surface,
-                  cs.primary.withOpacity(0.08),
-                  cs.tertiary.withOpacity(0.08),
-                  cs.surface,
+                  cs.secondary.withOpacity(0.06), // soft depth
+                  cs.primary.withOpacity(0.08), // dark-blue hint
                 ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -138,21 +138,21 @@ class _LoginScreenState extends State<LoginScreen>
             ),
           ),
 
-          // Glow blobs
+          // ✅ Glow blobs (calmer, consistent hue)
           Positioned(
             top: -70,
             left: -45,
-            child: _GlowBlob(color: cs.primary.withOpacity(0.20), size: 220),
+            child: _GlowBlob(color: cs.primary.withOpacity(0.16), size: 220),
           ),
           Positioned(
             bottom: -90,
             right: -50,
-            child: _GlowBlob(color: cs.tertiary.withOpacity(0.18), size: 260),
+            child: _GlowBlob(color: cs.primary.withOpacity(0.10), size: 260),
           ),
           Positioned(
             top: 170,
             right: -25,
-            child: _GlowBlob(color: cs.secondary.withOpacity(0.10), size: 160),
+            child: _GlowBlob(color: cs.secondary.withOpacity(0.06), size: 160),
           ),
 
           SafeArea(
@@ -169,7 +169,7 @@ class _LoginScreenState extends State<LoginScreen>
                         const _TopBrand(),
                         const SizedBox(height: 22),
 
-                        // Glass card (same content inside)
+                        // ✅ Glass card (same content inside) - slightly cleaner
                         _GlassCard(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -220,11 +220,8 @@ class _LoginScreenState extends State<LoginScreen>
                                   Expanded(
                                     child: _UltraOutlinedWrapper(
                                       child: OutlinedButton.icon(
-                                        onPressed:
-                                            _loading ? null : _googleLogin,
-                                        icon: const Icon(
-                                          Icons.g_mobiledata_rounded,
-                                        ),
+                                        onPressed: _loading ? null : _googleLogin,
+                                        icon: const Icon(Icons.g_mobiledata_rounded),
                                         label: Text(
                                           _loading ? 'Please wait...' : 'Google',
                                         ),
@@ -256,8 +253,7 @@ class _LoginScreenState extends State<LoginScreen>
                         Text(
                           'Tip: Enable biometrics after first login for faster access.',
                           textAlign: TextAlign.center,
-                          style:
-                              TextStyle(color: cs.onSurface.withOpacity(0.6)),
+                          style: TextStyle(color: cs.onSurface.withOpacity(0.6)),
                         ),
                       ],
                     ),
@@ -285,12 +281,21 @@ class _TopBrand extends StatelessWidget {
           height: 46,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
-            gradient: LinearGradient(colors: [cs.primary, cs.tertiary]),
+
+            // ✅ Blue-consistent gradient (no random tertiary)
+            gradient: LinearGradient(
+              colors: [
+                cs.primary,
+                cs.primary.withOpacity(0.65),
+              ],
+            ),
+
+            // ✅ Softer glow
             boxShadow: [
               BoxShadow(
                 blurRadius: 24,
                 spreadRadius: 1,
-                color: cs.primary.withOpacity(0.18),
+                color: cs.primary.withOpacity(0.14),
               ),
             ],
           ),
@@ -328,8 +333,13 @@ class _GlassCard extends StatelessWidget {
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(28),
-            color: cs.surface.withOpacity(0.72),
-            border: Border.all(color: cs.onSurface.withOpacity(0.08)),
+
+            // ✅ Slightly more front-surface feel
+            color: cs.surface.withOpacity(0.78),
+
+            // ✅ Slightly clearer border
+            border: Border.all(color: cs.onSurface.withOpacity(0.10)),
+
             boxShadow: [
               BoxShadow(
                 blurRadius: 30,

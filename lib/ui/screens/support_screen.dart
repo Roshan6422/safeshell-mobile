@@ -51,15 +51,15 @@ class _SupportScreenState extends State<SupportScreen>
       ),
       body: Stack(
         children: [
-          // Background
+          // ✅ Ultra background (blue-dominant + soft depth)
           Container(
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
+                  cs.primary.withOpacity(0.14),
                   cs.surface,
+                  cs.secondary.withOpacity(0.06),
                   cs.primary.withOpacity(0.08),
-                  cs.tertiary.withOpacity(0.08),
-                  cs.surface,
                 ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -67,21 +67,21 @@ class _SupportScreenState extends State<SupportScreen>
             ),
           ),
 
-          // Glow blobs
+          // ✅ Glow blobs (calmer + consistent hue)
           Positioned(
             top: -70,
             left: -45,
-            child: _GlowBlob(color: cs.primary.withOpacity(0.20), size: 220),
+            child: _GlowBlob(color: cs.primary.withOpacity(0.16), size: 220),
           ),
           Positioned(
             bottom: -90,
             right: -50,
-            child: _GlowBlob(color: cs.tertiary.withOpacity(0.18), size: 260),
+            child: _GlowBlob(color: cs.primary.withOpacity(0.10), size: 260),
           ),
           Positioned(
             top: 200,
             right: -20,
-            child: _GlowBlob(color: cs.secondary.withOpacity(0.10), size: 160),
+            child: _GlowBlob(color: cs.secondary.withOpacity(0.06), size: 160),
           ),
 
           SafeArea(
@@ -166,17 +166,21 @@ class _SupportTile extends StatelessWidget {
           height: 42,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(14),
+
+            // ✅ Blue-consistent icon gradient
             gradient: LinearGradient(
               colors: [
-                cs.primary.withOpacity(0.85),
-                cs.tertiary.withOpacity(0.85),
+                cs.primary.withOpacity(0.92),
+                cs.primary.withOpacity(0.62),
               ],
             ),
+
+            // ✅ Softer blue glow
             boxShadow: [
               BoxShadow(
                 blurRadius: 18,
                 spreadRadius: 1,
-                color: cs.primary.withOpacity(0.14),
+                color: cs.primary.withOpacity(0.12),
               ),
             ],
           ),
@@ -215,8 +219,13 @@ class _GlassCard extends StatelessWidget {
           padding: padding,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(26),
-            color: cs.surface.withOpacity(0.72),
-            border: Border.all(color: cs.onSurface.withOpacity(0.08)),
+
+            // ✅ slightly more front-surface feel
+            color: cs.surface.withOpacity(0.78),
+
+            // ✅ clearer border
+            border: Border.all(color: cs.onSurface.withOpacity(0.10)),
+
             boxShadow: [
               BoxShadow(
                 blurRadius: 30,

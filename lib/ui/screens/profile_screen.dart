@@ -51,15 +51,15 @@ class _ProfileScreenState extends State<ProfileScreen>
       ),
       body: Stack(
         children: [
-          // Background
+          // ✅ Background (blue-dominant + soft depth)
           Container(
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
+                  cs.primary.withOpacity(0.14),
                   cs.surface,
+                  cs.secondary.withOpacity(0.06),
                   cs.primary.withOpacity(0.08),
-                  cs.tertiary.withOpacity(0.08),
-                  cs.surface,
                 ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -67,21 +67,21 @@ class _ProfileScreenState extends State<ProfileScreen>
             ),
           ),
 
-          // Glow blobs
+          // ✅ Glow blobs (calmer + consistent hue)
           Positioned(
             top: -70,
             left: -45,
-            child: _GlowBlob(color: cs.primary.withOpacity(0.20), size: 220),
+            child: _GlowBlob(color: cs.primary.withOpacity(0.16), size: 220),
           ),
           Positioned(
             bottom: -90,
             right: -50,
-            child: _GlowBlob(color: cs.tertiary.withOpacity(0.18), size: 260),
+            child: _GlowBlob(color: cs.primary.withOpacity(0.10), size: 260),
           ),
           Positioned(
             top: 210,
             right: -20,
-            child: _GlowBlob(color: cs.secondary.withOpacity(0.10), size: 160),
+            child: _GlowBlob(color: cs.secondary.withOpacity(0.06), size: 160),
           ),
 
           SafeArea(
@@ -106,21 +106,28 @@ class _ProfileScreenState extends State<ProfileScreen>
                                 height: 56,
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(18),
+
+                                  // ✅ Blue-consistent avatar gradient
                                   gradient: LinearGradient(
                                     colors: [
-                                      cs.primary.withOpacity(0.85),
-                                      cs.tertiary.withOpacity(0.85),
+                                      cs.primary.withOpacity(0.90),
+                                      cs.primary.withOpacity(0.60),
                                     ],
                                   ),
+
+                                  // ✅ Softer glow
                                   boxShadow: [
                                     BoxShadow(
                                       blurRadius: 22,
                                       spreadRadius: 1,
-                                      color: cs.primary.withOpacity(0.16),
+                                      color: cs.primary.withOpacity(0.14),
                                     ),
                                   ],
                                 ),
-                                child: Icon(Icons.person_rounded, color: cs.onPrimary),
+                                child: Icon(
+                                  Icons.person_rounded,
+                                  color: cs.onPrimary,
+                                ),
                               ),
                               const SizedBox(width: 12),
                               const Expanded(
@@ -148,7 +155,10 @@ class _ProfileScreenState extends State<ProfileScreen>
 
                         // Logout tile in glass card
                         _GlassCard(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 2,
+                          ),
                           child: ListTile(
                             leading: const Icon(Icons.logout_rounded),
                             title: const Text(
@@ -157,7 +167,9 @@ class _ProfileScreenState extends State<ProfileScreen>
                             ),
                             subtitle: Text(
                               'Sign out of SafeShell on this device',
-                              style: TextStyle(color: cs.onSurface.withOpacity(0.65)),
+                              style: TextStyle(
+                                color: cs.onSurface.withOpacity(0.65),
+                              ),
                             ),
                             onTap: () => Navigator.pop(context),
                           ),
@@ -213,8 +225,13 @@ class _GlassCard extends StatelessWidget {
           padding: padding,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(26),
-            color: cs.surface.withOpacity(0.72),
-            border: Border.all(color: cs.onSurface.withOpacity(0.08)),
+
+            // ✅ Slightly more front-surface feel
+            color: cs.surface.withOpacity(0.78),
+
+            // ✅ Slightly clearer border
+            border: Border.all(color: cs.onSurface.withOpacity(0.10)),
+
             boxShadow: [
               BoxShadow(
                 blurRadius: 30,
